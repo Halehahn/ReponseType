@@ -33,3 +33,9 @@
 .freebox-ports{font-size:10.5px;line-height:1.55;color:#69667a;background:#f8f7fb;border-radius:8px;padding:9px 10px;margin:10px 0 13px}
 .freebox-ports strong{color:#4c4960}
 @media(max-width:700px){.freebox-port-preview{height:170px}.freebox-ports{font-size:10px}}
+
+/* Lecture intégrale des réponses */
+.preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview.expanded{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow:visible}
+.read-more-btn{align-self:flex-start;border:0;background:transparent;color:#7654d6;padding:6px 0 9px;font-size:10px;font-weight:700;cursor:pointer}
+.read-more-btn:hover{text-decoration:underline}
