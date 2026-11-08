@@ -23,6 +23,7 @@ export default function App() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [copied, setCopied] = useState(null);
+  const [expandedResponses, setExpandedResponses] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -132,7 +133,8 @@ export default function App() {
             <div className="card-top"><span className="category-chip"><span className="category-dot" style={{background:categories.find(c=>c.id===r.category_id)?.color || '#a78bfa'}}/>{categories.find(c=>c.id===r.category_id)?.name || 'Sans catégorie'}</span><button className={`star-btn ${r.is_favorite?'is-favorite':''}`} onClick={()=>toggleFavorite(r)} aria-label="Favori"><Star size={18} fill={r.is_favorite?'currentColor':'none'}/></button></div>
             <h3>{r.title || r.shortcut || 'Réponse sans titre'}</h3>
             {r.shortcut&&<div className="shortcut"><kbd>{r.shortcut}</kbd></div>}
-            <p className="preview">{r.content}</p>
+            <p className={`preview ${expandedResponses[r.id] ? 'expanded' : ''}`}>{r.content}</p>
+            {(r.content || '').length > 150 && <button className="read-more-btn" onClick={() => setExpandedResponses(old => ({ ...old, [r.id]: !old[r.id] }))}>{expandedResponses[r.id] ? 'Réduire' : 'Lire la réponse en entier'}</button>}
             {!!(r.tags||[]).length&&<div className="tags">{r.tags.slice(0,3).map(t=><span key={t}><Tag size={11}/>{t}</span>)}</div>}
             <div className="card-footer"><button className="copy-btn" onClick={()=>copy(r)}>{copied===r.id?<><Check size={16}/> Copié</>:<><Copy size={16}/> Copier la réponse</>}</button><div className="card-actions"><button className="icon-btn" onClick={()=>openEdit(r)} aria-label="Modifier"><Pencil size={16}/></button><button className="icon-btn danger-hover" onClick={()=>remove(r)} aria-label="Supprimer"><Trash2 size={16}/></button></div></div>
           </article>)}</div>}
